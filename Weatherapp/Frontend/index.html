@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AetherCast — Weather Intelligence</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Animated rain overlay -->
+  <div class="rain-container">
+    <div class="rain-layer layer-1"></div>
+    <div class="rain-layer layer-2"></div>
+    <div class="rain-layer layer-3"></div>
+  </div>
+
+  <!-- Background image + gradient -->
+  <div class="bg-overlay"></div>
+
+  <!-- Top search bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <i class="fa-solid fa-satellite-dish brand-icon"></i>
+      <span class="brand-name">AetherCast</span>
+    </div>
+
+    <div class="search-wrapper">
+      <div class="search-bar">
+        <i class="fa-solid fa-location-dot search-loc-icon"></i>
+        <input type="text" class="search-input" placeholder="Search city..." />
+        <button class="search-btn" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+      <div class="search-glow"></div>
+    </div>
+
+    <div class="top-bar-meta">
+      <span class="date-label">Friday, 8 May 2026</span>
+      <span class="unit-toggle">
+        <span class="unit active">°C</span>
+        <span class="unit-divider">/</span>
+        <span class="unit">°F</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Main dashboard -->
+  <main class="dashboard">
+
+    <!-- LEFT: Current weather -->
+    <section class="current-weather glass-card">
+      <div class="weather-badge">LIVE</div>
+
+      <div class="location-row">
+        <i class="fa-solid fa-location-pin location-pin"></i>
+        <span class="city-name">Bengaluru</span>
+        <span class="country-tag">IN</span>
+      </div>
+
+      <div class="weather-main">
+        <div class="temp-block">
+          <span class="temp-value">23</span>
+          <span class="temp-unit">°C</span>
+        </div>
+        <div class="weather-icon-wrap">
+          <i class="fa-solid fa-cloud-rain main-weather-icon"></i>
+          <div class="icon-glow"></div>
+        </div>
+      </div>
+
+      <div class="weather-label">Heavy Rain</div>
+      <p class="weather-desc">Expect continuous showers throughout the day with occasional thunder.</p>
+
+      <div class="hi-lo-row">
+        <div class="hi-lo-item">
+          <i class="fa-solid fa-arrow-up hi-lo-icon hi"></i>
+          <span>28°</span>
+          <label>High</label>
+        </div>
+        <div class="hi-lo-divider"></div>
+        <div class="hi-lo-item">
+          <i class="fa-solid fa-arrow-down hi-lo-icon lo"></i>
+          <span>18°</span>
+          <label>Low</label>
+        </div>
+        <div class="hi-lo-divider"></div>
+        <div class="hi-lo-item">
+          <i class="fa-solid fa-droplet hi-lo-icon rain"></i>
+          <span>87%</span>
+          <label>Humidity</label>
+        </div>
+      </div>
+
+      <div class="extra-stats">
+        <div class="stat-pill">
+          <i class="fa-solid fa-wind"></i>
+          <span>14 km/h</span>
+        </div>
+        <div class="stat-pill">
+          <i class="fa-solid fa-eye"></i>
+          <span>3.2 km</span>
+        </div>
+        <div class="stat-pill">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>1013 hPa</span>
+        </div>
+      </div>
+
+      <div class="local-time">
+        <i class="fa-regular fa-clock"></i>
+        <span>05:42 PM IST</span>
+      </div>
+    </section>
+
+    <!-- CENTER + RIGHT: Forecasts column -->
+    <div class="right-column">
+
+      <!-- UV / AQI / Sunrise strip -->
+      <div class="info-strip">
+        <div class="strip-item glass-pill">
+          <i class="fa-solid fa-sun strip-icon uv"></i>
+          <div class="strip-text">
+            <span class="strip-label">UV Index</span>
+            <span class="strip-val">3 — Moderate</span>
+          </div>
+        </div>
+        <div class="strip-item glass-pill">
+          <i class="fa-solid fa-smog strip-icon aqi"></i>
+          <div class="strip-text">
+            <span class="strip-label">Air Quality</span>
+            <span class="strip-val">AQI 62 — Good</span>
+          </div>
+        </div>
+        <div class="strip-item glass-pill">
+          <i class="fa-solid fa-sunrise strip-icon sunrise"></i>
+          <div class="strip-text">
+            <span class="strip-label">Sunrise / Set</span>
+            <span class="strip-val">06:08 &nbsp;·&nbsp; 18:34</span>
+          </div>
+        </div>
+        <div class="strip-item glass-pill">
+          <i class="fa-solid fa-umbrella strip-icon precip"></i>
+          <div class="strip-text">
+            <span class="strip-label">Precipitation</span>
+            <span class="strip-val">18.4 mm today</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hourly forecast card -->
+      <div class="forecast-card glass-card hourly-card">
+        <div class="card-header">
+          <i class="fa-solid fa-clock-rotate-left card-hd-icon"></i>
+          <span>Hourly Forecast</span>
+          <span class="card-tag">24h</span>
+        </div>
+
+        <div class="hourly-scroll">
+
+          <div class="hour-item now">
+            <span class="hour-time">Now</span>
+            <i class="fa-solid fa-cloud-rain hour-icon"></i>
+            <span class="hour-temp">23°</span>
+            <div class="rain-chance"><i class="fa-solid fa-droplet"></i> 92%</div>
+          </div>
+
+          <div class="hour-item">
+            <span class="hour-time">06 PM</span>
+            <i class="fa-solid fa-cloud-showers-heavy hour-icon"></i>
+            <span class="hour-temp">22°</span>
+            <div class="rain-chance"><i class="fa-solid fa-droplet"></i> 88%</div>
+          </div>
+
+          <div class="hour-item">
+            <span class="hour-time">07 PM</span>
+            <i class="fa-solid fa-cloud-bolt hour-icon"></i>
+            <span class="hour-temp">21°</span>
+            <div class="rain-chance"><i class="fa-solid fa-droplet"></i> 95%</div>
+          </div>
+
+          <div class="hour-item">
+            <span class="hour-time">08 PM</span>
+            <i class="fa-solid fa-cloud-rain hour-icon"></i>
+            <span class="hour-temp">20°</span>
+            <div class="rain-chance"><i class="fa-solid fa-droplet"></i> 80%</div>
+          </div>
+
+          <div class="hour-item">
+            <span class="hour-time">09 PM</span>
+            <i class="fa-solid fa-cloud-moon-rain hour-icon"></i>
+            <span class="hour-temp">19°</span>
+            <div class="rain-chance"><i class="fa-solid fa-droplet"></i> 74%</div>
+          </div>
+
+          <div class="hour-item">
+            <span class="hour-time">10 PM</span>
+            <i class="fa-solid fa-cloud-moon hour-icon"></i>
+            <span class="hour-temp">19°</span>
+            <div class="rain-chance"><i class="fa-solid fa-droplet"></i> 55%</div>
+          </div>
+
+          <div class="hour-item">
+            <span class="hour-time">11 PM</span>
+            <i class="fa-solid fa-moon hour-icon"></i>
+            <span class="hour-temp">18°</span>
+            <div class="rain-chance"><i class="fa-solid fa-droplet"></i> 30%</div>
+          </div>
+
+          <div class="hour-item">
+            <span class="hour-time">12 AM</span>
+            <i class="fa-solid fa-cloud hour-icon"></i>
+            <span class="hour-temp">18°</span>
+            <div class="rain-chance"><i class="fa-solid fa-droplet"></i> 22%</div>
+          </div>
+
+        </div>
+
+        <!-- Mini sparkline bar chart (CSS only) -->
+        <div class="temp-sparkline">
+          <div class="spark-bar" style="--h:72%"><span>23°</span></div>
+          <div class="spark-bar" style="--h:65%"><span>22°</span></div>
+          <div class="spark-bar peak" style="--h:80%"><span>21°</span></div>
+          <div class="spark-bar" style="--h:58%"><span>20°</span></div>
+          <div class="spark-bar" style="--h:48%"><span>19°</span></div>
+          <div class="spark-bar" style="--h:42%"><span>19°</span></div>
+          <div class="spark-bar" style="--h:32%"><span>18°</span></div>
+          <div class="spark-bar" style="--h:28%"><span>18°</span></div>
+        </div>
+      </div>
+
+      <!-- 5-day forecast card -->
+      <div class="forecast-card glass-card fiveday-card">
+        <div class="card-header">
+          <i class="fa-solid fa-calendar-days card-hd-icon"></i>
+          <span>5-Day Forecast</span>
+          <span class="card-tag">Extended</span>
+        </div>
+
+        <div class="day-list">
+
+          <div class="day-row today-row">
+            <span class="day-name">Today</span>
+            <i class="fa-solid fa-cloud-rain day-icon"></i>
+            <span class="day-cond">Heavy Rain</span>
+            <div class="temp-bar-wrap">
+              <span class="bar-lo">18°</span>
+              <div class="temp-bar-track">
+                <div class="temp-bar-fill" style="--fill:82%; --hue: 200deg"></div>
+              </div>
+              <span class="bar-hi">28°</span>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <span class="day-name">Sat</span>
+            <i class="fa-solid fa-cloud-showers-heavy day-icon"></i>
+            <span class="day-cond">Showers</span>
+            <div class="temp-bar-wrap">
+              <span class="bar-lo">17°</span>
+              <div class="temp-bar-track">
+                <div class="temp-bar-fill" style="--fill:70%; --hue: 195deg"></div>
+              </div>
+              <span class="bar-hi">25°</span>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <span class="day-name">Sun</span>
+            <i class="fa-solid fa-cloud-sun-rain day-icon"></i>
+            <span class="day-cond">Partly Rainy</span>
+            <div class="temp-bar-wrap">
+              <span class="bar-lo">19°</span>
+              <div class="temp-bar-track">
+                <div class="temp-bar-fill" style="--fill:58%; --hue: 180deg"></div>
+              </div>
+              <span class="bar-hi">27°</span>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <span class="day-name">Mon</span>
+            <i class="fa-solid fa-cloud-sun day-icon"></i>
+            <span class="day-cond">Cloudy</span>
+            <div class="temp-bar-wrap">
+              <span class="bar-lo">20°</span>
+              <div class="temp-bar-track">
+                <div class="temp-bar-fill" style="--fill:45%; --hue: 165deg"></div>
+              </div>
+              <span class="bar-hi">29°</span>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <span class="day-name">Tue</span>
+            <i class="fa-solid fa-sun day-icon"></i>
+            <span class="day-cond">Sunny</span>
+            <div class="temp-bar-wrap">
+              <span class="bar-lo">22°</span>
+              <div class="temp-bar-track">
+                <div class="temp-bar-fill" style="--fill:35%; --hue: 45deg"></div>
+              </div>
+              <span class="bar-hi">33°</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- end right-column -->
+  </main>
+  <script src="script.js"></script>
+
+</body>
+</html>
